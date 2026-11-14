@@ -21,6 +21,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     int b = 300;
     int c = 500;
     int d = 70;
+    int e= 100;
     Timer frameDraw;
     
     int currentState = MENU;
@@ -38,9 +39,19 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
 	g.drawString("Press SPACE for instructions", d, c);	
 	}
     void drawGameState(Graphics g) { g.setColor(Color.BLACK);
-	g.fillRect(0, 0, LeagueInvaders.WIDTH, LeagueInvaders.HEIGHT); }
+	g.fillRect(0, 0, LeagueInvaders.WIDTH, LeagueInvaders.HEIGHT);
+	
+    }
     void drawEndState(Graphics g)  { g.setColor(Color.RED);
-	g.fillRect(0, 0, LeagueInvaders.WIDTH, LeagueInvaders.HEIGHT); }
+	g.fillRect(0, 0, LeagueInvaders.WIDTH, LeagueInvaders.HEIGHT); 
+	g.setFont(titleFont);
+	g.setColor(Color.BLACK);
+	g.drawString("Game Over", e,y);
+	g.setFont(subheading);
+	g.setColor(Color.BLACK);
+	g.drawString("You Killed Enemies", a, b);
+	g.drawString("Press ENTER to restart", d, c);
+    }
     public GamePanel(){
     	 titleFont = new Font("Arial", Font.PLAIN, 48);
     	 subheading = new Font("TimesNewRoman", Font.PLAIN, 28);

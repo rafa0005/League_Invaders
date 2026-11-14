@@ -20,6 +20,7 @@ public class LeagueInvaders {
 		frame = new JFrame();
 		panel = new GamePanel();
 		frame.addKeyListener(panel);
+		
 	}
 	void setup() {
 		frame.add(panel);
