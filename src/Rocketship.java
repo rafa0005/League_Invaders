@@ -3,8 +3,23 @@ import java.awt.Graphics;
 
 public class Rocketship extends GameObject{
 
+	 public void right() {
+	        x+=speed;
+	    }
+	 public void left() {
+	        x-=speed;
+	    }
+	 public void down() {
+	        y+=speed;
+	    }
+	 public void up() {
+	        y-=speed;
+	    }
+	
 	public Rocketship(int x, int y, int width, int height) {
 		super(x, y, width, height);
+		speed = 10;
+		
 		// TODO Auto-generated constructor stub
 	}
 	void draw(Graphics g) {
