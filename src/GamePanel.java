@@ -15,6 +15,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     final int END = 2;
     Font titleFont;
     Font subheading;
+    ObjectManager manage;
     int x = 30;
     int y = 60;
     int a = 120;
@@ -27,7 +28,9 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     
     int currentState = MENU;
     void updateMenuState() {  }
-    void updateGameState() {  }
+    void updateGameState() { 
+    	update(null);
+    }
     void updateEndState()  {  }
     void drawMenuState(Graphics g) { g.setColor(Color.BLUE);
 	g.fillRect(0, 0, LeagueInvaders.WIDTH, LeagueInvaders.HEIGHT); 
@@ -59,8 +62,12 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
     	 subheading = new Font("TimesNewRoman", Font.PLAIN, 28);
     	   frameDraw = new Timer(1000/60, this);
     	    frameDraw.start();
-
+    	    manage = new ObjectManager(rocket);
     }
+    	 
+    	    
+
+    
 	@Override
 	public void paintComponent(Graphics g){
 		if(currentState == MENU){
@@ -71,7 +78,7 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener{
 		    drawEndState(g);
 		}
 		
-		
+	
 		
 	}
 	@Override
