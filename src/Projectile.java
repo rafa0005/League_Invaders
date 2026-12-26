@@ -44,12 +44,4 @@ public class Projectile extends GameObject{
 		        	g.fillRect(x, y, width, height);
 		        }
 		}
-		public void isActive(boolean b) {
-			// TODO Auto-generated method stub
-			
-		}
-		public void purgeObjects() {
-			// TODO Auto-generated method stub
-			
-		}
 }

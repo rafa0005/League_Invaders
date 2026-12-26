@@ -32,6 +32,19 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
 	Timer alienSpawn;
 	Rocketship rocket = new Rocketship(250, 700, 50, 50);
 
+	public GamePanel() {
+		titleFont = new Font("Arial", Font.PLAIN, 48);
+		subheading = new Font("TimesNewRoman", Font.PLAIN, 28);
+		frameDraw = new Timer(1000 / 30, this);
+		frameDraw.start();
+		manage = new ObjectManager(rocket);
+		if (needImage) {
+			loadImage("space.png");
+			manage.addProjectile(rocket.getProjectile());
+		}
+	}
+
+	
 	void startGame() {
 		alienSpawn = new Timer(1200, manage);
 		alienSpawn.start();
@@ -60,6 +73,9 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
 
 	void updateGameState() {
 		manage.update();
+		if(rocket.isActive == false) {
+			currentState = END;
+		}
 	}
 
 	void updateEndState() {
@@ -100,17 +116,6 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
 		g.drawString("Press ENTER to restart", d, c);
 	}
 
-	public GamePanel() {
-		titleFont = new Font("Arial", Font.PLAIN, 48);
-		subheading = new Font("TimesNewRoman", Font.PLAIN, 28);
-		frameDraw = new Timer(1000 / 60, this);
-		frameDraw.start();
-		manage = new ObjectManager(rocket);
-		if (needImage) {
-			loadImage("space.png");
-			manage.addProjectile(rocket.getProjectile());
-		}
-	}
 
 	@Override
 	public void paintComponent(Graphics g) {
@@ -154,22 +159,25 @@ public class GamePanel extends JPanel implements ActionListener, KeyListener {
 			}
 		}
 		if (e.getKeyCode() == KeyEvent.VK_UP) {
-			System.out.println("UP");
+	//		System.out.println("UP");
 			rocket.up();
 		}
 		if (e.getKeyCode() == KeyEvent.VK_DOWN) {
-			System.out.println("DOWN");
+//			System.out.println("DOWN");
 			rocket.down();
 		}
 		if (e.getKeyCode() == KeyEvent.VK_LEFT) {
-			System.out.println("LEFT");
+//			System.out.println("LEFT");
 			rocket.left();
 		}
 		if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
-			System.out.println("RIGHT");
+//			System.out.println("RIGHT");
 			rocket.right();
 		}
-		
+		if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+			System.out.println("SHOOT");
+			manage.addProjectile(rocket.getProjectile());
+		}
 	}
 
 	@Override

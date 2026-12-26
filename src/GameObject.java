@@ -16,11 +16,11 @@ public class GameObject {
 		this.y = y;
 		this.height = height;
 		this.width = width;
-		collisionBox = new Rectangle(10, 10, 10, 10);
+		collisionBox = new Rectangle(x, y , width, height);
 
 	}
 
 	void update() {
-		 collisionBox.setBounds(50, 50, 50, 50);
+		 collisionBox.setBounds(x, y, width, height);
 	}
 }

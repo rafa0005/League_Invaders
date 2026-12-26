@@ -38,18 +38,13 @@ public class Alien extends GameObject{
 	void draw(Graphics g) {
 		
 	        if (gotImage) {
+//	        	g.setColor(Color.BLUE);
+//	        	g.fillRect(collisionBox.x, collisionBox.y, collisionBox.width, collisionBox.height);
 	        	g.drawImage(image, x, y, width, height, null);
 	        } else {
 	        	g.setColor(Color.BLUE);
 	        	g.fillRect(x, y, width, height);
 	        }
 	}
-	public void isActive(boolean b) {
-		// TODO Auto-generated method stub
-		
-	}
-	public void purgeObjects() {
-		// TODO Auto-generated method stub
-		
-	}
+	
 }

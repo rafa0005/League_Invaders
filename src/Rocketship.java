@@ -26,17 +26,24 @@ public class Rocketship extends GameObject{
         return new Projectile(x+width/2, y, 10, 10);
 } 
 	
+	
+	
+ 
 	 public void right() {
 	        x+=speed;
+	        super.update();
 	    }
 	 public void left() {
 	        x-=speed;
+	        super.update();
 	    }
 	 public void down() {
 	        y+=speed;
+	        super.update();
 	    }
 	 public void up() {
 	        y-=speed;
+	        super.update();
 	    }
 	
 	public Rocketship(int x, int y, int width, int height) {
@@ -51,7 +58,9 @@ public class Rocketship extends GameObject{
 	void draw(Graphics g) {
 		
 		if (gotImage) {
-			g.drawImage(image, x, y, width, height, null);
+//			g.setColor(Color.YELLOW);
+//        	g.fillRect(collisionBox.x, collisionBox.y, collisionBox.width, collisionBox.height);
+        	g.drawImage(image, x, y, width, height, null);
 		} else {
 			g.setColor(Color.BLUE);
 			g.fillRect(x, y, width, height);

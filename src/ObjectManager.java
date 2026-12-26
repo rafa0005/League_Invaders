@@ -8,17 +8,17 @@ import java.util.Random;
 public class ObjectManager implements ActionListener {
 
 	Rocketship rocket;
-	Projectile projectile;
+
 	Random ran;
-	
+	int score = 0;
 
 	ArrayList<Projectile> projectiles = new ArrayList<Projectile>();
 	ArrayList<Alien> aliens = new ArrayList<Alien>();
 
 	public ObjectManager(Rocketship rocket) {
-		rocket = new Rocketship(50, 50, 50, 50);
+		this.rocket = rocket;
 		ran = new Random();
-		
+
 	}
 
 	void addProjectile(Projectile projectile) {
@@ -33,21 +33,34 @@ public class ObjectManager implements ActionListener {
 		// might cause issues, switch to regular for loop if so
 		for (Alien alien : aliens) {
 			alien.update();
-			if (alien.y < LeagueInvaders.HEIGHT) {
-				alien.isActive(false);
+			if (alien.y > LeagueInvaders.HEIGHT) {
+				alien.isActive = false;
 			}
 		}
 		for (Projectile projectile : projectiles) {
 			projectile.update();
-			if (projectile.y < LeagueInvaders.HEIGHT) {
-				projectile.isActive(false);
+			if (projectile.y < 0) {
+				projectile.isActive = false;
 			}
 		}
-	      
+		checkCollision();
+		purgeObjects();
 	}
-	
+
 	void checkCollision() {
-		
+	ALIENLOOP:	for(Alien alien: aliens) {
+	PROJECTILELOOP:		for(Projectile projectile: projectiles) {
+				if(projectile.collisionBox.intersects(alien.collisionBox)) {
+					projectile.isActive = false;
+					alien.isActive = false;
+					continue ALIENLOOP;
+				}
+			}
+			if(rocket.collisionBox.intersects(alien.collisionBox)) {
+				rocket.isActive = false;
+				alien.isActive = false;
+			}
+		}
 	}
 
 	void draw(Graphics g) {
@@ -61,11 +74,18 @@ public class ObjectManager implements ActionListener {
 	}
 
 	void purgeObjects() {
-		for (Alien alien : aliens) {
-			alien.purgeObjects();
+		for (int i = 0; i < aliens.size(); i++) {
+			Alien a = aliens.get(i);
+			if(a.isActive == false) {
+				aliens.remove(i);
+			}
 		}
-		for (Projectile projectile : projectiles) {
-			projectile.purgeObjects();
+		
+		for (int i = 0; i < projectiles.size(); i++) {
+			Projectile p = projectiles.get(i);
+			if(p.isActive == false) {
+				projectiles.remove(i);
+			}
 		}
 	}
 
